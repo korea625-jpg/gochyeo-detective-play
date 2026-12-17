@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>고쳐줘 탐정사무소 · 사건 1</title>
+<meta name="claude:search" content="고쳐줘 탐정사무소 사건 1 '깜깜한 현관 사건'이다. 프롤로그 '이사 첫날' 다음 이야기로, 비버 탐정 비버리를 3인칭으로 조종해 할머니 집 현관을 걸어 다니며 단서를 살피고, 현관문을 쾅 닫아 전등이 깜빡이는지 시험하고, 사다리를 들어다 펴고 올라가 1인칭으로 전구를 손가락으로 돌려 빼고 소켓 접점을 세운다. 상황에 따라 카메라가 자동으로 바뀌는 휴대폰용 3D 집 수리 탐정 게임.">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+
+  <script type="module" crossorigin src="./bundle/case01-CAUkpNAK.js"></script>
+  <link rel="modulepreload" crossorigin href="./bundle/stats-D2h7Q3pp.js">
+  <link rel="modulepreload" crossorigin href="./bundle/play-CwyUnFSq.js">
+  <link rel="stylesheet" crossorigin href="./bundle/play-D8FetWvl.css">
+</head>
+<body>
+<canvas id="c" aria-label="할머니 집 현관 3D 장면"></canvas>
+<div class="ui" id="hud"><span>사건 1 · 깜깜한 현관 사건</span><span id="cl">단서 0/5</span><span id="inv">빈손</span></div>
+<button class="ui" id="pclose" style="display:none;left:50%;transform:translateX(-50%);bottom:max(18px,env(safe-area-inset-bottom));min-height:48px;padding:8px 22px;border-radius:14px;border:2px solid #fff;background:#1f4d3a;color:#fff;font:17px Jua,sans-serif">두꺼비집 닫기</button>
+<button class="ui" id="snd">소리 켜짐</button>
+<div class="ui" id="joy" aria-label="이동 조이스틱"><div id="knob"></div></div>
+<button class="ui" id="act"></button><button class="ui" id="act2"></button><button class="ui" id="note" style="display:none">명인의 수첩 3장</button>
+<div class="ui" id="fp"><button id="t-back">손등 대기</button><button id="t-turn" aria-pressed="true">돌리기</button><button id="t-tab">드라이버 쓰기</button><button id="t-new">새 전구 끼우기</button><button id="t-down">사다리 내려가기</button></div>
+<svg id="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5"/><circle id="prg" cx="50" cy="50" r="44" fill="none" stroke="#ff6f59" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 277" transform="rotate(-90 50 50)"/></svg>
+<div class="ui" id="gauge"><i id="gfill"></i></div>
+<div class="ui" id="talk" role="status"><b id="who"></b><span id="line"></span><i>눌러서 계속 ▸</i></div>
+<div class="ui" id="burst"></div>
+<div id="flash"></div>
+<div id="fade"></div>
+<div id="start"><h1>고쳐줘 탐정사무소</h1><p>사건 1 · 깜깜한 현관 사건</p><p>프롤로그에서 찾아온 옆집 순덕 할머니네 현관 불이 꺼졌어요.</p><p><b>도전 모드</b> · 이제 아무도 할 일을 알려 주지 않아요. 단서를 모아 스스로 추리하고 고쳐요. 막히면 오른쪽 위 <b>명인의 수첩</b>(3장)을 펼쳐요. 수첩을 쓰면 별 하나가 줄어요.</p><p>왼쪽 원을 끌어 걷고, 화면 오른쪽을 밀어 둘러봐요. 가까이 가면 오른쪽 아래에 할 일 버튼이 떠요.</p><button id="go">출동!</button></div>
+<div id="end"><h1>사건 해결!</h1><div class="stars" id="stars"></div><p id="endp"></p><button id="tohub">탐정사무소로</button><button id="again" style="background:#3a2c22">다시 하기</button><a href="index.html" style="color:#bfe3cf;font:16px Jua,sans-serif">처음 화면으로</a></div>
+
+<script>/* 바로 열었을 때 안내: 이 게임은 작은 로컬 서버로 열어야 함 */
+(function(){function say(){if(window.__boot||document.getElementById('bootmsg'))return;var d=document.createElement('div');d.id='bootmsg';d.style.cssText='position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:#141210;color:#fbf3e4;font:17px/1.6 sans-serif;text-align:center;padding:24px;word-break:keep-all';d.innerHTML='<div style="max-width:30em">조심이: 저, 저기… 이 파일은 바로 열면 안 움직여요…<br><br>프로젝트 폴더의 <b>「게임 열기.bat」</b>를 더블클릭해 주세요.<br>(또는 터미널에서 <b>npm run dev</b>)</div>';document.body.appendChild(d)}
+if(location.protocol==='file:')addEventListener('DOMContentLoaded',say);else setTimeout(say,15000)})();</script>
+</body>
+</html>
