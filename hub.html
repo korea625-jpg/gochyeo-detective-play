@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>고쳐줘 탐정사무소 · 사무소</title>
-<meta name="claude:search" content="고쳐줘 탐정사무소의 허브인 비버리 탐정사무소. 해결한 사건의 기념품 액자가 벽에 걸리고, 고장리 마을 지도 모형에서 해결한 집에 불이 켜지고, 업자 단서 수첩이 한 칸씩 채워진다. 전화가 울리면 다음 의뢰로 출동한다.">
+<meta name="claude:search" content="고쳐줘 탐정사무소의 허브인 비버리 탐정사무소. 해결한 사건의 기념품 액자가 벽에 걸리고, 고장리 마을 지도 모형에서 해결한 집에 불이 켜지고, 탐정 수첩에 사건 기록과 업자 단서가 쌓인다. 전화가 울리면 다음 의뢰로 출동하고, 벽 게시판에서 작은 의뢰를 골라 출동한다.">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
 #nb{position:fixed;inset:0;z-index:7;display:none;align-items:center;justify-content:center;background:rgba(10,12,10,.55)}
@@ -16,10 +16,59 @@
 #nb li i{display:block;font-style:normal;color:#7a4a2a}
 #nb li.no i{color:#a89a88}
 #nb button{margin-top:10px;min-height:44px;padding:6px 18px;border-radius:12px;border:2px solid #fff;background:#1f4d3a;color:#fff;font:16px Jua,sans-serif}
+#nb .tabs{display:flex;gap:6px;margin:0 0 8px}
+#nb .tabs button{margin:0;min-height:38px;padding:4px 14px;background:#d9c39a;color:#5a3a1c;border-color:#8a5a36}
+#nb .tabs button[aria-pressed="true"]{background:#5a3a1c;color:#fff}
+#nb.auto{pointer-events:none}
+#cbk li{cursor:pointer}
+#cbk .nbp h3{margin:0 0 2px;font:20px Jua,sans-serif;color:#5a3a1c}
+#cbk .nbp small{color:#8a6a4a}
+#cbk .nbp dt{margin-top:7px;font:15px Jua,sans-serif;color:#1f4d3a}
+#cbk .nbp dd{margin:1px 0 0 0}
+#cbk .nbp ol,#cbk .nbp ul.kit{margin:2px 0 0;padding-left:20px}
+#cbk .nbp ul.kit li,#cbk .nbp ol li{list-style:inherit;border:0;padding:1px 0}
+#cbk .nbp ul.kit li{list-style:disc}
+#cbk .nbp .jo{margin-top:8px;background:#fbe3dc;border-radius:10px;padding:6px 10px;color:#8a2a1c}
+#bd{position:fixed;inset:0;z-index:7;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,12,10,.55)}
+#bd .cork{width:min(820px,96vw);max-height:94vh;overflow:auto;border-radius:16px;border:8px solid #7a4a26;padding:10px 12px;box-shadow:0 8px 0 rgba(0,0,0,.35);background:#c89a62 radial-gradient(circle at 20% 30%,rgba(90,50,20,.18) 0 2px,transparent 3px) 0 0/14px 14px;font:14px/1.4 'Gowun Dodum',sans-serif;color:#3a2a1c}
+#bd .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#bd h2{margin:0;font:22px Jua,sans-serif;color:#fff;text-shadow:0 2px 0 #5a3a1c;flex:1;white-space:nowrap}
+#bd .memo{background:#fff6a8;padding:4px 10px;border-radius:4px;transform:rotate(-1.5deg);font:15px Jua,sans-serif;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+#bd .row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 10px}
+#bd .card{position:relative;flex:0 0 176px;scroll-snap-align:start;text-align:left;background:#fffdf6;color:#3a2a1c;border:0;border-radius:6px;padding:14px 10px 8px;box-shadow:0 3px 0 rgba(0,0,0,.25);font:14px/1.35 'Gowun Dodum',sans-serif;cursor:pointer;min-height:140px}
+#bd .card:nth-child(2n){transform:rotate(1.2deg)}#bd .card:nth-child(3n){transform:rotate(-1deg)}
+#bd .card .pin{position:absolute;top:4px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#d84a3a;box-shadow:0 1px 0 #7a2a1a}
+#bd .card .who{display:flex;align-items:center;gap:6px;font:15px Jua,sans-serif}
+#bd .card .face{font-size:24px;line-height:1}
+#bd .card .tags{display:flex;gap:4px;flex-wrap:wrap;margin:4px 0}
+#bd .card .tags span{background:#eadcc0;border-radius:99px;padding:0 7px;font-size:12px}
+#bd .card .tags .t-허탈{background:#d6ecff}#bd .card .tags .t-계절{background:#dff3d2}#bd .card .tags .t-반복{background:#f3e2ff}#bd .card .tags .t-전문가{background:#ffd9d2}
+#bd .card .txt{margin:2px 0 6px}
+#bd .card .ft{display:flex;justify-content:space-between;font-size:12px;color:#7a5a3a}
+#bd .card.locked{background:#ece6da;color:#7a6a5a}
+#bd .card .lock{position:absolute;right:6px;top:6px;font-size:18px}
+#bd .card .need{color:#b03a2a;font:13px Jua,sans-serif}
+#bd .card .soon{position:absolute;right:6px;bottom:22px;border:3px solid #3a5a8a;color:#3a5a8a;border-radius:8px;padding:2px 6px;font:13px/1.1 Jua,sans-serif;text-align:center;transform:rotate(-10deg);opacity:.85;background:rgba(255,255,255,.4)}
+#bd .card .stamp{position:absolute;right:8px;bottom:26px;border:3px solid #d0302a;color:#d0302a;border-radius:50%;width:46px;height:46px;display:flex;align-items:center;justify-content:center;font:16px Jua,sans-serif;transform:rotate(-14deg);opacity:.85}
+#bd .box{background:#8a5a36;border-radius:10px;padding:6px 8px;margin-top:4px}
+#bd .box b{color:#fff;font:15px Jua,sans-serif}
+#bd .box .row{padding:6px 2px 4px}
+#bd .box .card{flex-basis:150px;min-height:100px}
+#bd button.sm{min-height:40px;padding:4px 12px;font-size:14px}
+#bd button.b,#cd button{min-height:44px;padding:6px 16px;border-radius:12px;border:2px solid #fff;background:#1f4d3a;color:#fff;font:16px Jua,sans-serif}
+#bd button.b:disabled,#cd button:disabled{opacity:.5}
+#cd{position:fixed;inset:0;z-index:8;display:none;align-items:center;justify-content:center;background:rgba(10,12,10,.6)}
+#cd .big{position:relative;width:min(420px,90vw);max-height:90vh;overflow:auto;background:#fffdf6;border-radius:8px;padding:22px 20px 16px;box-shadow:0 8px 0 rgba(0,0,0,.35);transform:rotate(-.6deg);font:17px/1.5 'Gowun Dodum',sans-serif;color:#3a2a1c}
+#cd .big .face{font-size:44px;line-height:1}
+#cd .big h3{margin:4px 0;font:22px Jua,sans-serif}
+#cd .big .txt{font-size:19px;margin:8px 0;background:#fff6d8;padding:8px 10px;border-radius:6px}
+#cd .big .meta{color:#7a5a3a;font-size:15px}
+#cd .big .stamp{position:absolute;right:16px;top:16px;border:4px solid #d0302a;color:#d0302a;border-radius:50%;width:64px;height:64px;display:flex;align-items:center;justify-content:center;font:20px Jua,sans-serif;transform:rotate(-14deg)}
+#cd .bb{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
 </style>
-  <script type="module" crossorigin src="./bundle/hub-Ch2m3qko.js"></script>
-  <link rel="modulepreload" crossorigin href="./bundle/stats-D2h7Q3pp.js">
-  <link rel="modulepreload" crossorigin href="./bundle/play-x01fS7Zr.js">
+  <script type="module" crossorigin src="./bundle/hub-t6AscLGt.js"></script>
+  <link rel="modulepreload" crossorigin href="./bundle/stats-DkXJXusE.js">
+  <link rel="modulepreload" crossorigin href="./bundle/play-B3aFT2Bh.js">
   <link rel="stylesheet" crossorigin href="./bundle/play-D8FetWvl.css">
 </head>
 <body>
@@ -32,8 +81,10 @@
 <div class="ui" id="burst"></div>
 <div id="flash"></div>
 <div id="fade"></div>
-<div id="nb" role="dialog" aria-label="업자 단서 수첩"><div class="pg"><h2>업자 단서 수첩</h2><ul id="nbl" style="margin:0;padding:0"></ul><button id="nbc">수첩 덮기</button></div></div>
-<div id="start"><h1>비버리 탐정사무소</h1><p id="sum"></p><p>전화가 울리면 받아서 출동해요. 지도 모형, 기념품 액자, 업자 단서 수첩도 살펴봐요.</p><button id="go">들어가기</button><a href="index.html" style="color:#bfe3cf;font:16px Jua,sans-serif">처음 화면으로</a></div>
+<div id="nb" role="dialog" aria-label="탐정 수첩"><div class="pg"><h2 id="nbh">탐정 수첩</h2><div class="tabs"><button id="tab-cb" aria-pressed="false">사건 기록</button><button id="tab-ud" aria-pressed="true">업자 단서</button></div><div id="cbk" style="display:none"></div><ul id="nbl" style="margin:0;padding:0"></ul><button id="nbc">수첩 덮기</button></div></div>
+<div id="bd" role="dialog" aria-label="의뢰 게시판"><div class="cork"><div class="top"><h2>의뢰 게시판</h2><span class="memo" id="bmemo"></span><button class="b sm" id="breport" disabled>우리 집도 고장! 제보 · 준비 중</button><button class="b sm" id="bclose">닫기 ✕</button></div><div class="row" id="brow"></div><div class="box" id="bbox"><b>해결한 의뢰 상자</b><div class="row" id="bdone"></div></div></div></div>
+<div id="cd" role="dialog" aria-label="의뢰 카드"><div class="big" id="cdb"></div></div>
+<div id="start"><h1>비버리 탐정사무소</h1><p id="sum"></p><p>전화가 울리면 받아서 출동해요. 벽의 의뢰 게시판, 지도 모형, 기념품 액자, 책상의 탐정 수첩도 살펴봐요.</p><button id="go">들어가기</button><a href="index.html" style="color:#bfe3cf;font:16px Jua,sans-serif">처음 화면으로</a></div>
 <div id="end"></div>
 <script>/* 바로 열었을 때 안내: 이 게임은 작은 로컬 서버로 열어야 함 */
 (function(){function say(){if(window.__boot||document.getElementById('bootmsg'))return;var d=document.createElement('div');d.id='bootmsg';d.style.cssText='position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:#141210;color:#fbf3e4;font:17px/1.6 sans-serif;text-align:center;padding:24px;word-break:keep-all';d.innerHTML='<div style="max-width:30em">조심이: 저, 저기… 이 파일은 바로 열면 안 움직여요…<br><br>프로젝트 폴더의 <b>「게임 열기.bat」</b>를 더블클릭해 주세요.<br>(또는 터미널에서 <b>npm run dev</b>)</div>';document.body.appendChild(d)}
