@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>고쳐줘 탐정사무소 · 게시판 의뢰</title>
+<meta name="claude:search" content="고쳐줘 탐정사무소 의뢰 게시판의 허탈 출동 '물 한 방울 없는 이삿날'. 이삿날 물이 안 나온다는 거위 아저씨 새 집에서 비버 탐정 비버리가 범인을 찾는 짧은 3D 코믹 수리 의뢰.">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./bundle/sideMeter-BCDdgRld.js"></script>
+  <link rel="modulepreload" crossorigin href="./bundle/stats-DIcF8F_a.js">
+  <link rel="modulepreload" crossorigin href="./bundle/play-lKfUpCkM.js">
+  <link rel="stylesheet" crossorigin href="./bundle/play-CgkhBHpB.css">
+</head>
+<body>
+<canvas id="c" aria-label="거위 아저씨 새 집 3D 장면"></canvas>
+<div class="ui" id="hud"><span>게시판 의뢰 · 물 한 방울 없는 이삿날</span><span id="cl">단서 0/4</span><span id="inv">빈손</span></div>
+<button class="ui" id="snd">소리 켜짐</button>
+<div class="ui" id="joy" aria-label="이동 조이스틱"><div id="knob"></div></div>
+<button class="ui" id="act"></button><button class="ui" id="act2"></button><button class="ui" id="note" style="display:none">명인의 수첩 3장</button>
+<svg id="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5"/><circle id="prg" cx="50" cy="50" r="44" fill="none" stroke="#ff6f59" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 277" transform="rotate(-90 50 50)"/></svg>
+<div class="ui" id="gauge"><i id="gfill"></i></div>
+<div class="ui" id="talk" role="status"><b id="who"></b><span id="line"></span><i>눌러서 계속 ▸</i></div>
+<div class="ui" id="burst"></div>
+<div id="flash"></div>
+<div id="fade"></div>
+<div id="start"><h1>고쳐줘 탐정사무소</h1><p>게시판 의뢰 · 허탈 출동</p><p>"오늘 이사 왔는데 물이 한 방울도 안 나와요! 부엌도 화장실도요." — 아랫마을 거위 아저씨</p><p><b>도전 모드</b> · 단서를 모아 추리하고 직접 해결해요. 막히면 오른쪽 위 <b>명인의 수첩</b>(3장). 수첩을 쓰면 별 하나가 줄어요.</p><p>왼쪽 원을 끌어 걷고, 화면 오른쪽을 밀어 둘러봐요.</p><button id="go">출동!</button></div>
+<div id="end"><h1>사건 해결!</h1><div class="stars" id="stars"></div><p id="endp"></p><button id="tohub">탐정사무소로</button><button id="again" style="background:#3a2c22">다시 하기</button><a href="index.html" style="color:#bfe3cf;font:16px Jua,sans-serif">처음 화면으로</a></div>
+
+<script>/* 바로 열었을 때 안내: 이 게임은 작은 로컬 서버로 열어야 함 */
+(function(){function say(){if(window.__boot||document.getElementById('bootmsg'))return;var d=document.createElement('div');d.id='bootmsg';d.style.cssText='position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:#141210;color:#fbf3e4;font:17px/1.6 sans-serif;text-align:center;padding:24px;word-break:keep-all';d.innerHTML='<div style="max-width:30em">조심이: 저, 저기… 이 파일은 바로 열면 안 움직여요…<br><br>프로젝트 폴더의 <b>「게임 열기.bat」</b>를 더블클릭해 주세요.<br>(또는 터미널에서 <b>npm run dev</b>)</div>';document.body.appendChild(d)}
+if(location.protocol==='file:')addEventListener('DOMContentLoaded',say);else setTimeout(say,15000)})();</script>
+</body>
+</html>
