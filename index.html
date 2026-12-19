@@ -15,7 +15,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #top{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));display:flex;flex-direction:column;align-items:flex-start;gap:4px;pointer-events:none;z-index:3}
 #hud{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;min-height:28px;max-width:100%;padding-right:38px;overflow-x:auto;scrollbar-width:none;pointer-events:auto}
 #hud::-webkit-scrollbar{display:none}
-#hud span{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;height:26px;padding:0 10px;border-radius:99px;font:12.5px/1 Jua,sans-serif;white-space:nowrap;background:rgba(36,33,30,.72);color:rgba(251,243,228,.68);border:1.5px solid rgba(251,243,228,.16);box-shadow:0 1px 3px rgba(0,0,0,.22)}
+#hud span{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;height:24px;padding:0 9px;border-radius:99px;font:12px/1 Jua,sans-serif;white-space:nowrap;background:rgba(36,33,30,.72);color:rgba(251,243,228,.68);border:1.5px solid rgba(251,243,228,.16);box-shadow:0 1px 3px rgba(0,0,0,.22)}
 #hud span:first-child{background:rgba(20,18,16,.58);color:rgba(251,243,228,.84);border-color:rgba(251,243,228,.14)}
 #hud span.found{background:rgba(20,18,16,.8);color:var(--cream);border-color:rgba(251,243,228,.36)}
 #hud span[data-current="true"]{border-color:var(--cor);color:var(--cream);box-shadow:0 0 0 2px rgba(255,111,89,.26),0 1px 3px rgba(0,0,0,.22)}
@@ -23,9 +23,9 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #hud span.done{background:var(--grn);color:var(--cream);border-color:rgba(251,243,228,.32);box-shadow:0 1px 3px rgba(0,0,0,.22)}
 #topRow2{display:flex;align-items:center;justify-content:flex-start;gap:6px;width:100%;max-width:100%;pointer-events:none}
 #topRow2:empty{display:none}
-#goal{display:none;align-items:center;gap:6px;flex:0 1 auto;min-width:0;max-width:min(82vw,420px);height:28px;background:rgba(251,243,228,.88);color:#2a2420;border:1px solid rgba(42,36,32,.16);border-radius:99px;padding:0 4px 0 10px;box-shadow:0 2px 6px rgba(0,0,0,.16);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);pointer-events:auto}
+#goal{display:none;align-items:center;gap:6px;flex:0 1 auto;min-width:0;max-width:min(86vw,420px);min-height:34px;height:auto;background:rgba(251,243,228,.88);color:#2a2420;border:1px solid rgba(42,36,32,.16);border-radius:99px;padding:0 4px 0 10px;box-shadow:0 2px 6px rgba(0,0,0,.16);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);pointer-events:auto}
 #goal[style*="block"]{display:flex!important}
-#goal b{flex:1 1 auto;min-width:0;font:13.5px/1.1 Jua,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:keep-all}
+#goal b{flex:1 1 auto;min-width:0;font:14px/1.25 Jua,sans-serif;white-space:normal;word-break:keep-all;padding:6px 0}
 #goal b:before{content:"🎯 ";font-size:.92em}
 #goal small{display:none!important}
 #goalHintBtn{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;height:20px;padding:0 7px;border-radius:99px;border:1px solid rgba(192,57,43,.32);background:rgba(192,57,43,.1);color:#a93226;font:11.5px/1 Jua,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
@@ -50,7 +50,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #snd[data-muted="true"]::before{-webkit-mask-image:var(--icon-snd-off);mask-image:var(--icon-snd-off)}
 #snd::after{content:"";position:absolute;inset:-8px}
 #snd:focus-visible{outline:2px solid var(--cor);outline-offset:2px}
-#hintb{right:max(10px,env(safe-area-inset-right));top:calc(max(8px,env(safe-area-inset-top)) + 40px);background:#d9443a;color:#fff;border:1.5px solid rgba(251,243,228,.85);border-radius:99px;padding:5px 10px;font:12.5px/1 Jua,sans-serif;display:none;z-index:3}
+#hintb{right:max(10px,env(safe-area-inset-right));top:calc(max(8px,env(safe-area-inset-top)) + 40px);background:#d9443a;color:#fff;border:1.5px solid rgba(251,243,228,.85);border-radius:99px;padding:5px 10px;font:12px/1 Jua,sans-serif;display:none;z-index:3}
 .hud-pop{max-width:min(310px,calc(100vw - 20px));max-height:min(54vh,320px);overflow:auto;padding:8px 10px 10px;border-radius:14px;background:rgba(20,18,16,.93);color:var(--cream);border:1.5px solid rgba(251,243,228,.28);box-shadow:0 8px 22px rgba(0,0,0,.46);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-family:"Gowun Dodum",sans-serif}
 .hud-pop::backdrop{background:transparent}
 #hintPop{background:rgba(251,243,228,.96);color:#2a2420;border:1.5px solid rgba(42,36,32,.22);width:min(300px,calc(100vw - 20px))}
@@ -92,7 +92,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 #talk i{display:block;text-align:right;font-style:normal;font:13px Jua,sans-serif;color:#7d6f62;margin-top:2px}
 #joy{left:max(18px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);display:none;z-index:3}
 #knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.75)}
-#act{right:max(18px,env(safe-area-inset-right));bottom:max(30px,env(safe-area-inset-bottom));min-width:118px;min-height:118px;max-width:150px;border-radius:50%;border:3px solid #fff;background:var(--grn);color:#fff;font:18px/1.2 Jua,sans-serif;padding:10px;display:none;word-break:keep-all;box-shadow:0 4px 0 rgba(0,0,0,.4);z-index:3}
+#act{right:max(16px,env(safe-area-inset-right));bottom:max(36px,env(safe-area-inset-bottom));min-height:52px;max-width:46vw;border-radius:99px;border:2px solid rgba(251,243,228,.85);background:linear-gradient(180deg,#276149,#1f4d3a);color:var(--cream);font:16px/1.15 Jua,sans-serif;padding:10px 20px;display:none;word-break:keep-all;box-shadow:0 3px 0 rgba(0,0,0,.35),0 8px 18px rgba(0,0,0,.25);z-index:3}
 #act.pulse{animation:ap 1.2s ease-in-out infinite}
 #act.is-goal{border-color:#ffd27a;box-shadow:0 0 0 4px rgba(255,111,89,.55),0 4px 0 rgba(0,0,0,.4)}
 @keyframes ap{50%{transform:scale(1.07)}}
@@ -175,7 +175,8 @@ progress.progress-ring[value="100"]{--fill-color:#7be0a0}
 
 <script>/* 바로 열었을 때 안내: 이 게임은 작은 로컬 서버로 열어야 함 */
 (function(){function say(){if(window.__boot||document.getElementById('bootmsg'))return;var d=document.createElement('div');d.id='bootmsg';d.style.cssText='position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:#141210;color:#fbf3e4;font:17px/1.6 sans-serif;text-align:center;padding:24px;word-break:keep-all';d.innerHTML='<div style="max-width:30em">조심이: 저, 저기… 이 파일은 바로 열면 안 움직여요…<br><br>프로젝트 폴더의 <b>「게임 열기.bat」</b>를 더블클릭해 주세요.<br>(또는 터미널에서 <b>npm run dev</b>)</div>';document.body.appendChild(d)}
-if(location.protocol==='file:')addEventListener('DOMContentLoaded',say);else setTimeout(say,15000)})();</script>
+if(location.protocol==='file:')addEventListener('DOMContentLoaded',say);else setTimeout(say,15000)})();</script>
+
 <script>/* 상단 HUD 표시 상태 동기화 (번들 로직 미변경) */
 (function(){
   var snd=document.getElementById('snd');
