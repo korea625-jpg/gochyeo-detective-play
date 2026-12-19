@@ -412,7 +412,7 @@ if(location.protocol==='file:')addEventListener('DOMContentLoaded',say);else set
 </style>
 <script>
 (function(){var hud=document.getElementById('hud');if(!hud)return;
-function sum(){var d=hud.querySelectorAll('span.done').length;hud.setAttribute('data-sum','🔍 사건 '+d+'/3');}
+function sum(){var d=hud.querySelectorAll('span.done').length;var v='🔍 사건 '+d+'/3';if(hud.getAttribute('data-sum')!==v)hud.setAttribute('data-sum',v);}
 new MutationObserver(sum).observe(hud,{subtree:true,attributes:true,childList:true});sum();
 hud.addEventListener('click',function(){hud.classList.toggle('min');sum();});
 })();
