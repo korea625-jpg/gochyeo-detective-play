@@ -400,5 +400,22 @@ if(location.protocol==='file:')addEventListener('DOMContentLoaded',say);else set
     if(endEl)new MutationObserver(syncToolboxVis).observe(endEl,{attributes:true,attributeFilter:['style']});
   }
 })();</script>
+
+<style id="mission-compact">
+#hud{padding:6px 8px 6px 6px;border-radius:12px;background:rgba(20,18,16,.5)}
+#hud:before{font-size:10px;padding:0 4px 4px}
+#hud span{font-size:11.5px;padding:2.5px 5px}
+#hud span:before{width:11px;height:11px;margin-right:6px}
+#hud.min span,#hud.min:before{display:none}
+#hud.min{padding:5px 9px}
+#hud.min:after{content:attr(data-sum);font:11.5px/1 Jua,sans-serif;color:var(--cream)}
+</style>
+<script>
+(function(){var hud=document.getElementById('hud');if(!hud)return;
+function sum(){var d=hud.querySelectorAll('span.done').length;hud.setAttribute('data-sum','🔍 사건 '+d+'/3');}
+new MutationObserver(sum).observe(hud,{subtree:true,attributes:true,childList:true});sum();
+hud.addEventListener('click',function(){hud.classList.toggle('min');sum();});
+})();
+</script>
 </body>
 </html>
