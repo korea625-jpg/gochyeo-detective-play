@@ -142,6 +142,20 @@ progress.progress-ring[value="100"]{--fill-color:#7be0a0}
 #tskip{position:absolute;top:-16px;right:14px;border:2px solid #2a2420;border-radius:99px;background:#ffd27a;color:#2a2420;font:14px Jua,sans-serif;padding:4px 12px;box-shadow:0 2px 0 #2a2420;cursor:pointer}</style>
   <script type="module" crossorigin src="./bundle/index-pvxv5S8h.js"></script>
   <link rel="modulepreload" crossorigin href="./bundle/stats-DARrVwvb.js">
+
+<style id="mission-hud">
+#hud{flex-direction:column;align-items:stretch;gap:0;background:rgba(20,18,16,.62);border:1px solid rgba(251,243,228,.18);border-radius:14px;padding:8px 10px 8px 8px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);overflow:visible}
+#hud:before{content:"오늘의 사건";font:11px/1 Jua,sans-serif;color:rgba(251,243,228,.55);letter-spacing:.08em;padding:0 4px 6px}
+#hud span{justify-content:flex-start;height:auto;padding:4px 6px;border:none;border-radius:8px;background:transparent;box-shadow:none;font-size:13px;color:rgba(251,243,228,.45)}
+#hud span:before{content:"";flex:0 0 auto;width:14px;height:14px;margin-right:7px;border-radius:50%;border:1.5px solid rgba(251,243,228,.35)}
+#hud span.found{background:transparent;color:var(--cream)}
+#hud span.found:before{border-color:var(--cor)}
+#hud span[data-current="true"]{background:rgba(255,111,89,.16);color:var(--cream);box-shadow:none}
+#hud span[data-current="true"]:before{background:var(--cor);border-color:var(--cor);box-shadow:0 0 0 3px rgba(255,111,89,.25)}
+#hud span.done{background:transparent;color:rgba(251,243,228,.55);text-decoration:line-through}
+#hud span.done:before{content:"✓";display:grid;place-items:center;font-size:10px;color:#fff;background:var(--grn);border-color:var(--grn)}
+@media(max-width:600px){#hud span:first-child{display:none}}
+</style>
 </head>
 <body>
 <canvas id="c" aria-label="비버리의 새 집 3D 장면"></canvas>
