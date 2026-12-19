@@ -12,36 +12,58 @@
 html,body{height:100%;margin:0;background:#141210;color:#fff;font:16px/1.45 "Gowun Dodum",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 .ui{position:fixed;font-family:Jua,sans-serif}
-#top{left:max(12px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px;max-width:calc(100vw - 190px)}
-@media(max-width:600px){#top{max-width:calc(100vw - 110px)}#hud span:first-child{display:none}#hud span{font-size:13px;padding:3px 9px}}
-#hud{display:flex;gap:6px;flex-wrap:wrap}
-#goal{display:none;background:rgba(250,243,228,.94);color:#2a2420;border-radius:12px;padding:6px 12px;max-width:440px;box-shadow:0 2px 0 rgba(0,0,0,.25)}
-#goal b{display:block;font-size:16px}#goal b:before{content:"할 일 · ";color:#c0392b}#goal small{display:block;font-size:13px;color:#6b5a48;line-height:1.35}
-@media(max-width:600px){#goal{max-width:none}#goal b{font-size:14px}#goal small{font-size:12px}}
+#top{left:max(12px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px;max-width:calc(100vw - 190px);z-index:3}
+@media(max-width:600px){#top{max-width:calc(100vw - 126px)}#hud span:first-child{display:none}#hud span{font-size:12px;padding:3px 8px}}
+#hud{display:flex;gap:5px;flex-wrap:wrap}
+#goal{display:none;background:rgba(250,243,228,.95);color:#2a2420;border-radius:12px;padding:6px 11px;max-width:440px;box-shadow:0 2px 0 rgba(0,0,0,.25);word-break:keep-all;overflow-wrap:break-word}
+#goal b{display:block;font-size:16px;word-break:keep-all}#goal b:before{content:"할 일 · ";color:#c0392b}#goal small{display:block;font-size:13px;color:#6b5a48;line-height:1.35;word-break:keep-all;text-wrap:pretty}
+@media(max-width:600px){#goal{max-width:100%;padding:5px 10px}#goal b{font-size:14px}#goal small{font-size:12px}}
 #hud span{background:rgba(20,18,16,.72);padding:4px 12px;border-radius:99px;font-size:15px}
 #hud span.found{background:#7a4a1c}#hud span.done{background:var(--grn)}
-#snd{right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));background:rgba(20,18,16,.72);color:#fff;border:0;border-radius:99px;padding:6px 12px;font:14px Jua,sans-serif}
-#hintb{right:max(12px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 40px);background:#d9443a;color:#fff;border:2px solid #fff;border-radius:99px;padding:6px 12px;font:14px Jua,sans-serif;display:none}
-#bag{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;touch-action:pan-x;scrollbar-width:none}
-#bag>*{flex:none}
-#bag button,#bag span{display:flex;align-items:center;gap:4px;background:rgba(20,18,16,.72);color:#fff;border:2px solid transparent;border-radius:12px;padding:2px 9px 2px 3px;font:14px Jua,sans-serif;min-height:38px}
-#bag img{width:30px;height:30px;object-fit:contain}
+#snd{right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));background:rgba(20,18,16,.72);color:#fff;border:0;border-radius:99px;padding:6px 12px;font:14px Jua,sans-serif;z-index:3}
+#hintb{right:max(12px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 40px);background:#d9443a;color:#fff;border:2px solid #fff;border-radius:99px;padding:6px 12px;font:14px Jua,sans-serif;display:none;z-index:3}
+#bag{display:flex;gap:5px;flex-wrap:wrap;overflow:visible;max-width:100%;align-content:flex-start}
+#bag>*{flex:0 0 auto;white-space:nowrap}
+#bag button,#bag span{display:inline-flex;align-items:center;gap:4px;background:rgba(20,18,16,.76);color:#fff;border:2px solid transparent;border-radius:12px;padding:2px 9px 2px 3px;font:14px Jua,sans-serif;min-height:36px;word-break:keep-all}
+#bag img{width:28px;height:28px;object-fit:contain;flex:none}
 #bag button[aria-pressed=true]{border-color:#ffd27a;background:#5a3a14}
-#bag span{padding:2px 10px;background:rgba(31,77,58,.85)}
-#talk{left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(620px,92vw);background:var(--cream);color:#2a2420;border:3px solid #2a2420;border-radius:18px;padding:10px 14px 12px;box-shadow:0 4px 0 #2a2420;display:none;font-family:"Gowun Dodum",sans-serif;font-size:17px;z-index:5}
+#bag span{padding:2px 9px;background:rgba(31,77,58,.88)}
+@media(max-width:600px){#bag{gap:4px}#bag button,#bag span{font-size:12px;padding:2px 7px 2px 3px;min-height:32px;border-radius:10px;gap:3px}#bag img{width:22px;height:22px}#bag span{padding:2px 8px}}
+#talk{left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(620px,92vw);background:var(--cream);color:#2a2420;border:3px solid #2a2420;border-radius:18px;padding:10px 14px 12px;box-shadow:0 4px 0 #2a2420;display:none;font-family:"Gowun Dodum",sans-serif;font-size:17px;word-break:keep-all;overflow-wrap:break-word;z-index:5}
 #talk b{display:block;font:15px Jua,sans-serif;color:var(--grn)}
 #talk b.h{color:#c45a78}#talk b.j{color:#d9443a}#talk b.n{color:#7d6f62}
 #talk i{display:block;text-align:right;font-style:normal;font:13px Jua,sans-serif;color:#7d6f62;margin-top:2px}
-#joy{left:max(18px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);display:none}
+#joy{left:max(18px,env(safe-area-inset-left));bottom:max(22px,env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.35);display:none;z-index:3}
 #knob{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.75)}
-#act{right:max(18px,env(safe-area-inset-right));bottom:max(30px,env(safe-area-inset-bottom));min-width:118px;min-height:118px;max-width:150px;border-radius:50%;border:3px solid #fff;background:var(--grn);color:#fff;font:18px/1.2 Jua,sans-serif;padding:10px;display:none;box-shadow:0 4px 0 rgba(0,0,0,.4)}
+#act{right:max(18px,env(safe-area-inset-right));bottom:max(30px,env(safe-area-inset-bottom));min-width:118px;min-height:118px;max-width:150px;border-radius:50%;border:3px solid #fff;background:var(--grn);color:#fff;font:18px/1.2 Jua,sans-serif;padding:10px;display:none;word-break:keep-all;box-shadow:0 4px 0 rgba(0,0,0,.4);z-index:3}
 #act.pulse{animation:ap 1.2s ease-in-out infinite}
+#act.is-goal{border-color:#ffd27a;box-shadow:0 0 0 4px rgba(255,111,89,.55),0 4px 0 rgba(0,0,0,.4)}
 @keyframes ap{50%{transform:scale(1.07)}}
-#fp,#cu{right:max(12px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:none;flex-direction:column;gap:8px;width:164px}
-#fp button,#cu button{min-height:46px;border-radius:14px;border:2px solid #fff;background:rgba(20,18,16,.78);color:#fff;font:16px Jua,sans-serif;padding:4px 8px}
+#fp,#cu{right:max(12px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:none;flex-direction:column;gap:8px;width:164px;z-index:3}
+#fp button,#cu button{min-height:46px;border-radius:14px;border:2px solid #fff;background:rgba(20,18,16,.78);color:#fff;font:16px Jua,sans-serif;padding:4px 8px;word-break:keep-all}
 #fp button[aria-pressed=true]{background:var(--grn)}
+#fp button.guide{border-color:var(--cor);box-shadow:0 0 0 3px rgba(255,111,89,.5);animation:gp 1.1s ease-in-out infinite}
+@keyframes gp{50%{box-shadow:0 0 0 6px rgba(255,111,89,.25)}}
 #cu button.x{background:#3a3430}
-#ring{position:fixed;width:180px;height:180px;margin:-90px 0 0 -90px;pointer-events:none;display:none}
+#ring{position:fixed;width:180px;height:180px;margin:-90px 0 0 -90px;pointer-events:none;display:none;z-index:2}
+@property --value{syntax:'<number>';inherits:true;initial-value:0}
+#holdUi{position:fixed;left:50%;top:45%;transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;gap:8px;pointer-events:none;z-index:4}
+.progress-ring-wrapper{position:relative;display:grid;place-items:center;width:148px;height:148px}
+progress.progress-ring{--size:148px;--thickness:9px;--track-color:rgba(251,243,228,.3);--fill-color:var(--cor);--value:0;appearance:none;-webkit-appearance:none;width:var(--size);height:var(--size);border-radius:50%;background:conic-gradient(var(--fill-color) calc(var(--value) * 1%),var(--track-color) 0);background-clip:border-area;border:var(--thickness) solid transparent;background-origin:border-box;transition:--value 0s linear}
+progress.progress-ring::-webkit-progress-bar,progress.progress-ring::-webkit-progress-value,progress.progress-ring::-moz-progress-bar{display:none;background:none}
+@supports not (background-clip:border-area){progress.progress-ring{mask-image:radial-gradient(transparent calc(50% - var(--thickness)),black calc(50% - var(--thickness) + 0.5px));-webkit-mask-image:radial-gradient(transparent calc(50% - var(--thickness)),black calc(50% - var(--thickness) + 0.5px));border:0}}
+@media (forced-colors:active){progress.progress-ring{forced-color-adjust:none;--fill-color:CanvasText;--track-color:Canvas}}
+progress.progress-ring[value="100"]{--fill-color:#7be0a0}
+.hold-ring-pulse{animation:hp 1.3s ease-in-out infinite}
+@keyframes hp{50%{transform:scale(1.06)}}
+.hold-center{position:absolute;padding:4px 10px;border-radius:99px;background:rgba(20,18,16,.76);color:var(--cream);font:14px Jua,sans-serif;white-space:nowrap}
+#holdLabel{background:rgba(20,18,16,.88);color:var(--cream);border:2px solid var(--cor);border-radius:99px;padding:4px 12px;font:15px/1.2 Jua,sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.35);white-space:nowrap;word-break:keep-all}
+#roomBanner{left:50%;top:72px;transform:translateX(-50%) translateY(-8px);opacity:0;pointer-events:none;z-index:4;background:rgba(31,77,58,.93);color:var(--cream);border:2px solid rgba(251,243,228,.85);border-radius:99px;padding:5px 16px;font:16px/1.2 Jua,sans-serif;box-shadow:0 3px 0 rgba(0,0,0,.35);transition:opacity .26s ease,transform .26s ease;white-space:nowrap}
+#roomBanner.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#goalArrow{left:0;top:0;transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;gap:2px;pointer-events:none;z-index:4}
+#goalArrow .ga-disc{width:40px;height:40px;border-radius:50%;background:rgba(255,111,89,.92);border:2px solid var(--cream);box-shadow:0 3px 0 rgba(0,0,0,.38);display:grid;place-items:center}
+#goalArrow .ga-tri{width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:13px solid var(--cream);transform:translateY(-1px)}
+#goalArrow .ga-lbl{background:rgba(20,18,16,.84);color:var(--cream);border-radius:99px;padding:1px 7px;font:11px/1.3 Jua,sans-serif;white-space:nowrap;border:1px solid rgba(251,243,228,.45)}
 #gauge{left:50%;transform:translateX(-50%);top:62%;width:180px;height:12px;border-radius:6px;background:rgba(255,255,255,.3);overflow:hidden;display:none}
 #gauge i{display:block;height:100%;width:0;background:var(--cor)}
 #burst{left:50%;top:38%;transform:translate(-50%,-50%);font:54px/1 Jua,sans-serif;-webkit-text-stroke:2px #2a2420;paint-order:stroke;text-shadow:0 5px 0 #2a2420;opacity:0;pointer-events:none;white-space:nowrap;z-index:6}
@@ -74,7 +96,10 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 <button class="ui" id="act"></button>
 <div class="ui" id="fp"><button id="t-back">손등 대기</button><button id="t-turn" aria-pressed="true">돌리기</button><button id="t-new">고른 전구 끼우기</button><button id="t-down">사다리 내려가기</button></div>
 <div class="ui" id="cu"></div>
+<div class="ui" id="roomBanner" role="status" aria-live="polite"></div>
+<div class="ui" id="goalArrow" aria-hidden="true"><div class="ga-disc"><div class="ga-tri"></div></div><span class="ga-lbl"></span></div>
 <svg id="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="5"/><circle id="prg" cx="50" cy="50" r="44" fill="none" stroke="#ff6f59" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 277" transform="rotate(-90 50 50)"/></svg>
+<div id="holdUi"><div class="progress-ring-wrapper hold-ring-pulse"><progress id="holdProg" class="progress-ring" value="0" max="100" aria-label="전구 온도 확인 진행률"></progress><div class="hold-center" id="holdPct" aria-hidden="true">손등</div></div><div id="holdLabel">길게 누르세요</div></div>
 <div class="ui" id="gauge"><i id="gfill"></i></div>
 <div class="ui" id="talk" role="status"><b id="who"></b><span id="line"></span><i>눌러서 계속 ▸</i></div>
 <div class="ui" id="burst"></div>
@@ -83,7 +108,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 <div id="start">
 <h1>고쳐줘 탐정사무소</h1>
 <p>프롤로그 · 이사 첫날 밤, 고장리 1번지. 새 집이 고장투성이! 전등·수도꼭지·문 손잡이를 직접 고쳐 보세요.</p>
-<div class="row"><button id="m1">시작하기 · 0화 이사 첫날</button><button id="m3" class="sub" style="display:none">이어하기 · 탐정사무소</button></div>
+<div class="row"><button id="mcont" style="display:none">이어하기 · 0화 이사 첫날</button><button id="m1">시작하기 · 0화 이사 첫날</button><button id="m3" class="sub" style="display:none">이어하기 · 탐정사무소</button></div>
 <small>왼쪽 원을 끌어 걷고, 화면 오른쪽을 밀어 둘러봐요. 조심이 말로는… 서두르면 꼭 뭐가 터진대요.</small>
 <div id="disc">게임은 게임일 뿐! 현실의 전기·가스·수도·설치 작업은 전문가에게 맡기세요.</div>
 </div>
