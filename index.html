@@ -430,5 +430,11 @@ hud.addEventListener('click',function(){hud.classList.toggle('min');sum();});
 <script>document.body.appendChild(document.getElementById('goalHintBtn'));</script>
 <style id="mission-down">#hud{margin-top:72px}</style>
 <style id="goal-left">#goal{position:fixed;left:calc(max(10px,env(safe-area-inset-left)) + 62px);top:max(8px,env(safe-area-inset-top));max-width:56vw;z-index:5}</style>
+
+<script>
+(function(){var g=document.getElementById('goal'),a=document.getElementById('act');
+setInterval(function(){if(!g||!a)return;var show=a.style.display&&a.style.display!=='none';
+g.style.visibility=show?'hidden':'visible';},300);})();
+</script>
 </body>
 </html>
