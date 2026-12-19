@@ -7,28 +7,85 @@
 <meta name="claude:search" content="고쳐줘 탐정사무소의 시작 화면과 3D 프롤로그 '이사 첫날'. 비버 비버리를 3인칭으로 조종해 깜깜한 새 집의 거실·창고·부엌·복도를 걸어 다니며 고장 난 전등, 물 새는 수도꼭지, 덜렁거리는 방문 손잡이를 찾아 고친다. 창고에서 겁 많은 공구상자 조심이를 만나 동료가 되고, 마지막엔 옆집 할머니가 찾아와 사건 1로 이어진다. 휴대폰용 3D 집 수리 탐정 게임.">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--grn:#1f4d3a;--cor:#ff6f59;--cream:#fbf3e4}
+:root{color-scheme:dark;--grn:#1f4d3a;--cor:#ff6f59;--cream:#fbf3e4;--icon-snd-on:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H3v6h3l5 4V5Z' fill='%23000'/%3E%3Cpath d='M15.5 8.5a5 5 0 0 1 0 7'/%3E%3Cpath d='M18.8 5.2a9.5 9.5 0 0 1 0 13.6'/%3E%3C/svg%3E");--icon-snd-off:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 5 6 9H3v6h3l5 4V5Z' fill='%23000'/%3E%3Cpath d='m22 9-6 6'/%3E%3Cpath d='m16 9 6 6'/%3E%3C/svg%3E")}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;margin:0;background:#141210;color:#fff;font:16px/1.45 "Gowun Dodum",system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 .ui{position:fixed;font-family:Jua,sans-serif}
-#top{left:max(12px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top));display:flex;flex-direction:column;gap:6px;max-width:calc(100vw - 190px);z-index:3}
-@media(max-width:600px){#top{max-width:calc(100vw - 126px)}#hud span:first-child{display:none}#hud span{font-size:12px;padding:3px 8px}}
-#hud{display:flex;gap:5px;flex-wrap:wrap}
-#goal{display:none;background:rgba(250,243,228,.95);color:#2a2420;border-radius:12px;padding:6px 11px;max-width:440px;box-shadow:0 2px 0 rgba(0,0,0,.25);word-break:keep-all;overflow-wrap:break-word}
-#goal b{display:block;font-size:16px;word-break:keep-all}#goal b:before{content:"할 일 · ";color:#c0392b}#goal small{display:block;font-size:13px;color:#6b5a48;line-height:1.35;word-break:keep-all;text-wrap:pretty}
-@media(max-width:600px){#goal{max-width:100%;padding:5px 10px}#goal b{font-size:14px}#goal small{font-size:12px}}
-#hud span{background:rgba(20,18,16,.72);padding:4px 12px;border-radius:99px;font-size:15px}
-#hud span.found{background:#7a4a1c}#hud span.done{background:var(--grn)}
-#snd{right:max(12px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));background:rgba(20,18,16,.72);color:#fff;border:0;border-radius:99px;padding:6px 12px;font:14px Jua,sans-serif;z-index:3}
-#hintb{right:max(12px,env(safe-area-inset-right));top:calc(max(10px,env(safe-area-inset-top)) + 40px);background:#d9443a;color:#fff;border:2px solid #fff;border-radius:99px;padding:6px 12px;font:14px Jua,sans-serif;display:none;z-index:3}
-#bag{display:flex;gap:5px;flex-wrap:wrap;overflow:visible;max-width:100%;align-content:flex-start}
+#top{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));display:flex;flex-direction:column;align-items:flex-start;gap:4px;pointer-events:none;z-index:3}
+#hud{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;min-height:28px;max-width:100%;padding-right:38px;overflow-x:auto;scrollbar-width:none;pointer-events:auto}
+#hud::-webkit-scrollbar{display:none}
+#hud span{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;height:26px;padding:0 10px;border-radius:99px;font:12.5px/1 Jua,sans-serif;white-space:nowrap;background:rgba(36,33,30,.72);color:rgba(251,243,228,.68);border:1.5px solid rgba(251,243,228,.16);box-shadow:0 1px 3px rgba(0,0,0,.22)}
+#hud span:first-child{background:rgba(20,18,16,.58);color:rgba(251,243,228,.84);border-color:rgba(251,243,228,.14)}
+#hud span.found{background:rgba(20,18,16,.8);color:var(--cream);border-color:rgba(251,243,228,.36)}
+#hud span[data-current="true"]{border-color:var(--cor);color:var(--cream);box-shadow:0 0 0 2px rgba(255,111,89,.26),0 1px 3px rgba(0,0,0,.22)}
+#hud span.found[data-current="true"]{background:rgba(40,26,22,.84)}
+#hud span.done{background:var(--grn);color:var(--cream);border-color:rgba(251,243,228,.32);box-shadow:0 1px 3px rgba(0,0,0,.22)}
+#topRow2{display:flex;align-items:center;justify-content:flex-start;gap:6px;width:100%;max-width:100%;pointer-events:none}
+#topRow2:empty{display:none}
+#goal{display:none;align-items:center;gap:6px;flex:0 1 auto;min-width:0;max-width:min(82vw,420px);height:28px;background:rgba(251,243,228,.88);color:#2a2420;border:1px solid rgba(42,36,32,.16);border-radius:99px;padding:0 4px 0 10px;box-shadow:0 2px 6px rgba(0,0,0,.16);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);pointer-events:auto}
+#goal[style*="block"]{display:flex!important}
+#goal b{flex:1 1 auto;min-width:0;font:13.5px/1.1 Jua,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:keep-all}
+#goal b:before{content:"🎯 ";font-size:.92em}
+#goal small{display:none!important}
+#goalHintBtn{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;height:20px;padding:0 7px;border-radius:99px;border:1px solid rgba(192,57,43,.32);background:rgba(192,57,43,.1);color:#a93226;font:11.5px/1 Jua,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+#goalHintBtn::after{content:"";position:absolute;inset:-6px -4px}
+#goalHintBtn[aria-expanded="true"]{background:#c0392b;color:#fff;border-color:#c0392b}
+#goalHintBtn:focus-visible{outline:2px solid var(--cor);outline-offset:2px}
+#toolboxWrap{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;pointer-events:auto}
+#toolboxBtn{position:relative;display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;padding:0;border-radius:10px;background:rgba(20,18,16,.78);color:var(--cream);border:1.5px solid rgba(251,243,228,.3);box-shadow:0 1px 4px rgba(0,0,0,.26);cursor:pointer;transition:border-color .15s ease,background-color .15s ease,transform .1s ease}
+#toolboxBtn::after{content:"";position:absolute;inset:-6px}
+#toolboxBtn:active{transform:scale(.94)}
+#toolboxBtn:focus-visible{outline:2px solid var(--cor);outline-offset:2px}
+#toolboxBtn[aria-expanded="true"]{border-color:var(--cor);background:rgba(40,26,22,.88);box-shadow:0 0 0 2px rgba(255,111,89,.28),0 1px 4px rgba(0,0,0,.26)}
+#toolboxBtn img{width:23px;height:23px;object-fit:contain;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+#tbCount{position:absolute;right:-4px;bottom:-4px;min-width:14px;height:14px;padding:0 3px;border-radius:99px;background:var(--grn);color:var(--cream);border:1.5px solid #141210;font:10px/11px Jua,sans-serif;text-align:center;pointer-events:none}
+#tbSel{display:inline-flex;align-items:center;gap:3px;height:26px;padding:0 5px;border-radius:99px;background:rgba(20,18,16,.78);color:var(--cream);border:1.5px solid var(--cor);box-shadow:0 0 0 1px rgba(255,111,89,.28),0 1px 3px rgba(0,0,0,.24);font:11px/1 Jua,sans-serif;white-space:nowrap;pointer-events:none}
+#tbSel img{width:17px;height:17px;object-fit:contain;flex:none}
+#tbCarry{display:inline-flex;align-items:center;height:22px;padding:0 6px;border-radius:99px;background:rgba(31,77,58,.92);color:var(--cream);border:1px solid rgba(251,243,228,.45);font:10.5px/1 Jua,sans-serif;white-space:nowrap;pointer-events:none}
+#toolboxWrap[hidden],#goalHintBtn[hidden],#tbSel[hidden],#tbCount[hidden],#tbCarry[hidden],#tbEmpty[hidden]{display:none!important}
+#snd{position:fixed;right:max(10px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));width:28px;height:28px;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(20,18,16,.76);color:var(--cream);border:1.5px solid rgba(251,243,228,.28);box-shadow:0 1px 4px rgba(0,0,0,.26);font-size:0;line-height:0;cursor:pointer;z-index:4}
+#snd::before{content:"";width:15px;height:15px;background-color:currentColor;-webkit-mask:var(--icon-snd-on) no-repeat center/contain;mask:var(--icon-snd-on) no-repeat center/contain;pointer-events:none;forced-color-adjust:none}
+#snd[data-muted="true"]{color:rgba(251,243,228,.56);border-color:rgba(251,243,228,.16)}
+#snd[data-muted="true"]::before{-webkit-mask-image:var(--icon-snd-off);mask-image:var(--icon-snd-off)}
+#snd::after{content:"";position:absolute;inset:-8px}
+#snd:focus-visible{outline:2px solid var(--cor);outline-offset:2px}
+#hintb{right:max(10px,env(safe-area-inset-right));top:calc(max(8px,env(safe-area-inset-top)) + 40px);background:#d9443a;color:#fff;border:1.5px solid rgba(251,243,228,.85);border-radius:99px;padding:5px 10px;font:12.5px/1 Jua,sans-serif;display:none;z-index:3}
+.hud-pop{max-width:min(310px,calc(100vw - 20px));max-height:min(54vh,320px);overflow:auto;padding:8px 10px 10px;border-radius:14px;background:rgba(20,18,16,.93);color:var(--cream);border:1.5px solid rgba(251,243,228,.28);box-shadow:0 8px 22px rgba(0,0,0,.46);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-family:"Gowun Dodum",sans-serif}
+.hud-pop::backdrop{background:transparent}
+#hintPop{background:rgba(251,243,228,.96);color:#2a2420;border:1.5px solid rgba(42,36,32,.22);width:min(300px,calc(100vw - 20px))}
+#toolboxPop{width:min(284px,calc(100vw - 20px))}
+.pop-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid rgba(251,243,228,.16)}
+#hintPop .pop-head{border-bottom-color:rgba(42,36,32,.14)}
+.pop-head span{display:inline-flex;align-items:center;gap:5px;font:13.5px/1 Jua,sans-serif}
+.pop-head img{width:18px;height:18px;object-fit:contain}
+.pop-close{border:1px solid rgba(251,243,228,.26);background:rgba(255,255,255,.08);color:var(--cream);border-radius:99px;padding:3px 9px;font:11.5px/1 Jua,sans-serif;cursor:pointer}
+#hintPop .pop-close{border-color:rgba(42,36,32,.2);background:rgba(42,36,32,.07);color:#57483b}
+.pop-close:focus-visible{outline:2px solid var(--cor);outline-offset:2px}
+.pop-empty{margin:4px 0 0;font:13px/1.35 "Gowun Dodum",sans-serif;color:rgba(251,243,228,.72);text-align:center;word-break:keep-all}
+.hint-goal{margin:0 0 4px;font:14px/1.3 Jua,sans-serif;color:#2a2420;word-break:keep-all}
+.hint-goal::before{content:"🎯 "}
+.hint-text{margin:0;font:13px/1.4 "Gowun Dodum",sans-serif;color:#57483b;word-break:keep-all;text-wrap:pretty}
+@supports not selector(:popover-open){.hud-pop:not(.\:popover-open){display:none}.hud-pop.is-open{display:block;position:fixed;z-index:20}}
+@supports (position-area: block-end){
+  #toolboxPop,#hintPop{inset:auto;margin:6px 0 0;position-area:block-end span-inline-end;position-try-fallbacks:flip-inline,flip-block,flip-block flip-inline}
+  #hintPop{position-area:block-end span-inline-start}
+}
+#bag{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;justify-content:flex-start;overflow:visible;padding:2px 0 12px;pointer-events:auto}
+#bag:empty{display:none!important}
 #bag>*{flex:0 0 auto;white-space:nowrap}
-#bag button,#bag span{display:inline-flex;align-items:center;gap:4px;background:rgba(20,18,16,.76);color:#fff;border:2px solid transparent;border-radius:12px;padding:2px 9px 2px 3px;font:14px Jua,sans-serif;min-height:36px;word-break:keep-all}
-#bag img{width:28px;height:28px;object-fit:contain;flex:none}
-#bag button[aria-pressed=true]{border-color:#ffd27a;background:#5a3a14}
-#bag span{padding:2px 9px;background:rgba(31,77,58,.88)}
-@media(max-width:600px){#bag{gap:4px}#bag button,#bag span{font-size:12px;padding:2px 7px 2px 3px;min-height:32px;border-radius:10px;gap:3px}#bag img{width:22px;height:22px}#bag span{padding:2px 8px}}
+#bag button{position:relative;display:grid;place-items:center;flex:0 0 52px;width:52px;height:52px;padding:0;background:rgba(36,33,30,.9);color:var(--cream);border:2px solid rgba(251,243,228,.22);border-radius:12px;box-shadow:0 2px 4px rgba(0,0,0,.24);cursor:pointer;transition:border-color .15s ease,background-color .15s ease,transform .1s ease}
+#bag button:active{transform:scale(.94)}
+#bag button:focus-visible{outline:2px solid var(--cor);outline-offset:2px}
+#bag img{width:34px;height:34px;object-fit:contain;flex:none;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+#bag button span{position:absolute;top:calc(100% + 2px);left:50%;transform:translateX(-50%);font:10px/1.15 "Gowun Dodum",sans-serif;letter-spacing:-0.02em;color:rgba(251,243,228,.92);white-space:nowrap;pointer-events:none}
+#bag button[aria-pressed=true]{border-color:var(--cor);background:rgba(255,111,89,.24);box-shadow:0 0 0 2px rgba(255,111,89,.32),0 2px 4px rgba(0,0,0,.26)}
+#bag button[aria-pressed=true] span{color:#fff;font-weight:700}
+#bag>span{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 9px;border-radius:99px;background:rgba(31,77,58,.92);color:var(--cream);border:1.5px solid rgba(251,243,228,.45);font:11.5px/1 Jua,sans-serif;word-break:keep-all}
+@media(max-width:600px){#hud span:first-child{display:none}}
+@media(max-width:380px){#hud{gap:4px}#hud span{padding:0 8px;font-size:12px}#goal b{font-size:13px}#goal{padding:0 4px 0 8px}}
+@media(max-height:540px){#top{top:max(5px,env(safe-area-inset-top));gap:3px}#hud{min-height:24px}#hud span{height:23px;font-size:11.5px;padding:0 8px}#goal{height:24px}#goal b{font-size:12.5px}#goalHintBtn{height:18px;font-size:10.5px;padding:0 6px}#toolboxBtn{width:26px;height:26px;flex-basis:26px}#toolboxBtn img{width:20px;height:20px}#tbSel{height:22px;padding:0 4px}#tbSel img{width:15px;height:15px}#snd{top:max(5px,env(safe-area-inset-top));width:24px;height:24px}#snd::before{width:13px;height:13px}}
+@media(min-width:620px) and (max-height:500px){#top{flex-direction:row;align-items:center;gap:6px;padding-right:34px}#hud{padding-right:0;flex:0 0 auto}#topRow2{flex:1 1 auto;min-width:0;width:auto;justify-content:flex-start}}
 #talk{left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(620px,92vw);background:var(--cream);color:#2a2420;border:3px solid #2a2420;border-radius:18px;padding:10px 14px 12px;box-shadow:0 4px 0 #2a2420;display:none;font-family:"Gowun Dodum",sans-serif;font-size:17px;word-break:keep-all;overflow-wrap:break-word;z-index:5}
 #talk b{display:block;font:15px Jua,sans-serif;color:var(--grn)}
 #talk b.h{color:#c45a78}#talk b.j{color:#d9443a}#talk b.n{color:#7d6f62}
@@ -89,8 +146,10 @@ progress.progress-ring[value="100"]{--fill-color:#7be0a0}
 <body>
 <canvas id="c" aria-label="비버리의 새 집 3D 장면"></canvas>
 <div class="ui" id="top"><div id="hud" style="display:none"><span>프롤로그 · 이사 첫날</span><span id="fx1">고장 ???</span><span id="fx2">고장 ???</span><span id="fx3">고장 ???</span></div>
-<div id="bag" style="display:none" aria-label="가방"></div><div id="goal"><b id="goalT"></b><small id="goalW"></small></div></div>
-<button class="ui" id="snd">소리 켜짐</button>
+<div id="topRow2"><div id="goal"><b id="goalT"></b><small id="goalW"></small><button id="goalHintBtn" type="button" popovertarget="hintPop" aria-label="조심이 힌트 보기" aria-expanded="false" hidden>힌트</button></div><div id="toolboxWrap" hidden><button id="toolboxBtn" type="button" popovertarget="toolboxPop" aria-label="공구상자 열기" aria-expanded="false"><img src="assets/char/josimi.webp" alt=""><span id="tbCount" hidden>0</span></button><span id="tbSel" hidden aria-label="선택된 도구"><img id="tbSelImg" src="" alt=""></span><span id="tbCarry" hidden>사다리</span></div></div></div>
+<div id="toolboxPop" class="hud-pop" popover="auto" aria-label="조심이 공구상자"><div class="pop-head"><span><img src="assets/char/josimi.webp" alt="">조심이 공구상자</span><button type="button" class="pop-close" popovertarget="toolboxPop" popovertargetaction="hide" aria-label="공구상자 닫기">닫기</button></div><div id="bag" style="display:none" aria-label="가방"></div><p id="tbEmpty" class="pop-empty" hidden>아직 챙긴 도구가 없어요.</p></div>
+<div id="hintPop" class="hud-pop" popover="auto" aria-label="조심이 힌트"><div class="pop-head"><span>조심이 힌트</span><button type="button" class="pop-close" popovertarget="hintPop" popovertargetaction="hide" aria-label="힌트 닫기">닫기</button></div><p id="hintPopGoal" class="hint-goal"></p><p id="hintPopText" class="hint-text"></p></div>
+<button class="ui" id="snd" type="button" aria-label="소리 끄기" aria-pressed="false">소리 켜짐</button>
 <button class="ui" id="hintb">조심이에게 묻기</button>
 <div class="ui" id="joy" aria-label="이동 조이스틱"><div id="knob"></div></div>
 <button class="ui" id="act"></button>
@@ -117,5 +176,214 @@ progress.progress-ring[value="100"]{--fill-color:#7be0a0}
 <script>/* 바로 열었을 때 안내: 이 게임은 작은 로컬 서버로 열어야 함 */
 (function(){function say(){if(window.__boot||document.getElementById('bootmsg'))return;var d=document.createElement('div');d.id='bootmsg';d.style.cssText='position:fixed;inset:0;z-index:99;display:flex;align-items:center;justify-content:center;background:#141210;color:#fbf3e4;font:17px/1.6 sans-serif;text-align:center;padding:24px;word-break:keep-all';d.innerHTML='<div style="max-width:30em">조심이: 저, 저기… 이 파일은 바로 열면 안 움직여요…<br><br>프로젝트 폴더의 <b>「게임 열기.bat」</b>를 더블클릭해 주세요.<br>(또는 터미널에서 <b>npm run dev</b>)</div>';document.body.appendChild(d)}
 if(location.protocol==='file:')addEventListener('DOMContentLoaded',say);else setTimeout(say,15000)})();</script>
+<script>/* 상단 HUD 표시 상태 동기화 (번들 로직 미변경) */
+(function(){
+  var snd=document.getElementById('snd');
+  var hud=document.getElementById('hud');
+  var bag=document.getElementById('bag');
+  var goal=document.getElementById('goal');
+  var goalT=document.getElementById('goalT');
+  var goalW=document.getElementById('goalW');
+  var goalHintBtn=document.getElementById('goalHintBtn');
+  var hintb=document.getElementById('hintb');
+  var topEl=document.getElementById('top');
+  var endEl=document.getElementById('end');
+  var talkEl=document.getElementById('talk');
+  var toolboxWrap=document.getElementById('toolboxWrap');
+  var toolboxBtn=document.getElementById('toolboxBtn');
+  var tbCount=document.getElementById('tbCount');
+  var tbSel=document.getElementById('tbSel');
+  var tbSelImg=document.getElementById('tbSelImg');
+  var tbCarry=document.getElementById('tbCarry');
+  var tbEmpty=document.getElementById('tbEmpty');
+  var toolboxPop=document.getElementById('toolboxPop');
+  var hintPop=document.getElementById('hintPop');
+  var hintPopGoal=document.getElementById('hintPopGoal');
+  var hintPopText=document.getElementById('hintPopText');
+  var chips=['fx1','fx2','fx3'].map(function(id){return document.getElementById(id)});
+  var hasNativePopover=Object.hasOwn(HTMLElement.prototype,'popover');
+  var hasAnchorPos=typeof CSS!=='undefined'&&CSS.supports&&CSS.supports('position-area','block-end');
+  var closeReturn={};
+
+  function isPopOpen(pop){
+    if(!pop)return false;
+    return hasNativePopover?pop.matches(':popover-open'):pop.classList.contains('is-open');
+  }
+  function placeFallback(pop,anchor,alignRight){
+    if(!pop||!anchor||hasAnchorPos)return;
+    var r=anchor.getBoundingClientRect();
+    var pw=pop.offsetWidth||280;
+    var ph=pop.offsetHeight||120;
+    var left=alignRight?r.right-pw:r.left;
+    left=Math.max(10,Math.min(innerWidth-pw-10,left));
+    var top=r.bottom+6;
+    if(top+ph>innerHeight-10)top=Math.max(8,r.top-ph-6);
+    pop.style.position='fixed';
+    pop.style.inset='auto';
+    pop.style.margin='0';
+    pop.style.left=Math.round(left)+'px';
+    pop.style.top=Math.round(top)+'px';
+  }
+  function hidePop(pop){
+    if(!pop||!isPopOpen(pop))return;
+    if(hasNativePopover){try{pop.hidePopover()}catch(_){}}
+    else{pop.classList.remove('is-open');syncPopState(pop)}
+  }
+  function togglePop(pop,trigger){
+    if(!pop||hasNativePopover)return;
+    var opening=!pop.classList.contains('is-open');
+    [toolboxPop,hintPop].forEach(function(p){if(p&&p!==pop){p.classList.remove('is-open');syncPopState(p)}});
+    pop.classList.toggle('is-open',opening);
+    if(opening)placeFallback(pop,trigger,pop===hintPop);
+    syncPopState(pop);
+  }
+  function syncPopState(pop){
+    var open=isPopOpen(pop);
+    if(pop===toolboxPop&&toolboxBtn)toolboxBtn.setAttribute('aria-expanded',open?'true':'false');
+    if(pop===hintPop&&goalHintBtn)goalHintBtn.setAttribute('aria-expanded',open?'true':'false');
+    if(!open&&closeReturn[pop.id]){
+      var back=closeReturn[pop.id];
+      closeReturn[pop.id]=null;
+      back.focus({preventScroll:true});
+    }
+  }
+  function wirePop(pop,trigger,alignRight){
+    if(!pop||!trigger)return;
+    var closeBtn=pop.querySelector('.pop-close');
+    if(closeBtn){
+      closeBtn.addEventListener('click',function(){
+        closeReturn[pop.id]=trigger;
+        if(!hasNativePopover){pop.classList.remove('is-open');syncPopState(pop)}
+      });
+    }
+    if(hasNativePopover){
+      pop.addEventListener('toggle',function(){
+        if(isPopOpen(pop))placeFallback(pop,trigger,alignRight);
+        syncPopState(pop);
+      });
+    }else{
+      trigger.addEventListener('click',function(ev){
+        ev.stopPropagation();
+        togglePop(pop,trigger);
+      });
+    }
+  }
+  wirePop(toolboxPop,toolboxBtn,false);
+  wirePop(hintPop,goalHintBtn,true);
+
+  if(!hasNativePopover){
+    document.addEventListener('click',function(ev){
+      [toolboxPop,hintPop].forEach(function(p){
+        if(!p||!isPopOpen(p))return;
+        var trg=p===toolboxPop?toolboxBtn:goalHintBtn;
+        if(!p.contains(ev.target)&&!(trg&&trg.contains(ev.target)))hidePop(p);
+      });
+    });
+    document.addEventListener('keydown',function(ev){
+      if(ev.key==='Escape'){hidePop(toolboxPop);hidePop(hintPop)}
+    });
+  }
+  addEventListener('resize',function(){
+    if(isPopOpen(toolboxPop))placeFallback(toolboxPop,toolboxBtn,false);
+    if(isPopOpen(hintPop))placeFallback(hintPop,goalHintBtn,true);
+  });
+
+  function syncSnd(){
+    if(!snd)return;
+    var muted=snd.textContent.indexOf('꺼짐')!==-1;
+    snd.dataset.muted=muted?'true':'false';
+    snd.setAttribute('aria-pressed',muted?'true':'false');
+    snd.setAttribute('aria-label',muted?'소리 켜기':'소리 끄기');
+  }
+  function syncChips(){
+    if(!chips[0])return;
+    var g=(goalT&&goalT.textContent)||'';
+    var idx=-1;
+    if(/전등|전구|사다리|스위치|서랍|창고|두꺼비집|쪽지|공구상자/.test(g)&&!chips[0].classList.contains('done'))idx=0;
+    else if(/수도|밸브|싱크대|패킹|나사 풀기|조립/.test(g)&&!chips[1].classList.contains('done'))idx=1;
+    else if(/손잡이|방문|복도/.test(g)&&!chips[2].classList.contains('done'))idx=2;
+    else{
+      idx=chips.findIndex(function(c){return c.classList.contains('found')});
+      if(idx===-1&&g.indexOf('다 고쳤어')===-1)idx=chips.findIndex(function(c){return !c.classList.contains('done')});
+    }
+    chips.forEach(function(c,i){if(i===idx)c.dataset.current='true';else delete c.dataset.current});
+  }
+  function syncHint(){
+    if(!topEl||!hintb)return;
+    var cs=getComputedStyle(hintb);
+    topEl.classList.toggle('has-hintb',cs.display!=='none'&&cs.visibility!=='hidden');
+  }
+  function syncGoal(){
+    var gTxt=(goalT&&goalT.textContent)||'';
+    var wTxt=(goalW&&goalW.textContent)||'';
+    if(hintPopGoal)hintPopGoal.textContent=gTxt;
+    if(hintPopText)hintPopText.textContent=wTxt;
+    if(goalHintBtn)goalHintBtn.hidden=!wTxt;
+    if(!wTxt)hidePop(hintPop);
+    var goalVis=goal&&getComputedStyle(goal).display!=='none';
+    if(!goalVis)hidePop(hintPop);
+    syncToolboxVis();
+  }
+  function syncToolboxVis(){
+    if(!toolboxWrap||!hud)return;
+    var hudVis=getComputedStyle(hud).display!=='none';
+    var endVis=endEl&&getComputedStyle(endEl).display==='flex';
+    var goalVis=goal&&getComputedStyle(goal).display!=='none';
+    var show=hudVis&&!endVis&&goalVis;
+    toolboxWrap.hidden=!show;
+    if(!show)hidePop(toolboxPop);
+  }
+  function syncToolbox(){
+    if(!bag)return;
+    var btns=bag.querySelectorAll('button');
+    var count=btns.length;
+    var carrySpan=bag.querySelector(':scope > span');
+    var carrying=!!carrySpan;
+    if(tbCount){tbCount.textContent=String(count);tbCount.hidden=count===0}
+    if(tbCarry){tbCarry.hidden=!carrying}
+    if(tbEmpty){tbEmpty.hidden=count>0||carrying}
+    var selBtn=bag.querySelector('button[aria-pressed="true"]');
+    if(selBtn&&tbSel&&tbSelImg){
+      var img=selBtn.querySelector('img');
+      var lbl=(selBtn.textContent||'').trim();
+      if(img&&img.getAttribute('src'))tbSelImg.setAttribute('src',img.getAttribute('src'));
+      tbSelImg.alt=lbl;
+      tbSel.setAttribute('aria-label','선택된 도구: '+lbl);
+      tbSel.setAttribute('title',lbl);
+      tbSel.hidden=false;
+      if(toolboxBtn)toolboxBtn.setAttribute('aria-label','공구상자 열기 (선택됨: '+lbl+')');
+    }else if(tbSel){
+      tbSel.hidden=true;
+      if(toolboxBtn)toolboxBtn.setAttribute('aria-label',count>0?'공구상자 열기 (도구 '+count+'개)':'공구상자 열기');
+    }
+    if(isPopOpen(toolboxPop))placeFallback(toolboxPop,toolboxBtn,false);
+  }
+
+  if(bag){
+    bag.addEventListener('click',function(ev){
+      var btn=ev.target&&ev.target.closest&&ev.target.closest('button');
+      if(!btn)return;
+      var talkOpen=talkEl&&getComputedStyle(talkEl).display!=='none';
+      if(talkOpen)return;
+      setTimeout(function(){hidePop(toolboxPop)},0);
+    });
+  }
+
+  syncSnd();syncChips();syncHint();syncGoal();syncToolbox();
+  if(window.MutationObserver){
+    if(snd)new MutationObserver(syncSnd).observe(snd,{childList:true,characterData:true,subtree:true});
+    if(hud){
+      new MutationObserver(function(){syncChips();syncToolboxVis()}).observe(hud,{attributes:true,attributeFilter:['class','style'],subtree:true,childList:true});
+    }
+    if(goal){
+      new MutationObserver(syncGoal).observe(goal,{attributes:true,attributeFilter:['style','class']});
+    }
+    if(goalT)new MutationObserver(function(){syncChips();syncGoal()}).observe(goalT,{childList:true,characterData:true,subtree:true});
+    if(goalW)new MutationObserver(syncGoal).observe(goalW,{childList:true,characterData:true,subtree:true});
+    if(hintb)new MutationObserver(syncHint).observe(hintb,{attributes:true,attributeFilter:['style','class']});
+    if(bag)new MutationObserver(syncToolbox).observe(bag,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed','style']});
+    if(endEl)new MutationObserver(syncToolboxVis).observe(endEl,{attributes:true,attributeFilter:['style']});
+  }
+})();</script>
 </body>
 </html>
