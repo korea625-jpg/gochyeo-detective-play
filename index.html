@@ -455,5 +455,20 @@ cast.innerHTML='<img src="assets/char/beverly.webp" alt=""><img src="assets/char
 var badge=document.createElement('div');badge.className='badge';badge.textContent='집 수리 추리 게임';
 s.insertBefore(badge,s.firstChild);s.insertBefore(cast,badge);})();
 </script>
+
+<script>
+(function(){var ctx=null;
+function ac(){if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();return ctx;}
+function tone(f,d,type,g,when){try{var c=ac(),o=c.createOscillator(),v=c.createGain();o.type=type||'sine';o.frequency.value=f;v.gain.setValueAtTime(g||.12,c.currentTime+(when||0));v.gain.exponentialRampToValueAtTime(.001,c.currentTime+(when||0)+d);o.connect(v);v.connect(c.destination);o.start(c.currentTime+(when||0));o.stop(c.currentTime+(when||0)+d);}catch(e){}}
+function muted(){var s=document.getElementById('snd');return s&&s.getAttribute('data-muted')==='true';}
+document.addEventListener('click',function(e){if(muted())return;var b=e.target.closest('button');if(!b)return;
+if(b.id==='m1'||b.id==='mcont'||b.id==='tocase'){tone(523,.12,'triangle',.14);tone(784,.18,'triangle',.14,.09);}
+else tone(660,.07,'triangle',.08);},true);
+var end=document.getElementById('end'),played=false;
+setInterval(function(){if(!end)return;var vis=end.style.display&&end.style.display!=='none';
+if(vis&&!played){played=true;if(!muted()){[523,659,784,1047].forEach(function(f,i){tone(f,.35,'triangle',.13,i*.13);});}}
+if(!vis)played=false;},400);
+})();
+</script>
 </body>
 </html>
