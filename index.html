@@ -436,5 +436,24 @@ hud.addEventListener('click',function(){hud.classList.toggle('min');sum();});
 setInterval(function(){if(!g||!a)return;var show=a.style.display&&a.style.display!=='none';
 g.style.visibility=show?'hidden':'visible';},300);})();
 </script>
+
+<style id="start-v2">
+#start{gap:8px}
+#start .cast{display:flex;align-items:flex-end;justify-content:center;gap:6px;margin-bottom:2px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+#start .cast img:first-child{width:min(150px,38vw);height:auto}
+#start .cast img:last-child{width:min(84px,22vw);height:auto;margin-left:-18px}
+#start .badge{display:inline-block;background:var(--cor);color:#fff;font:12px/1 Jua,sans-serif;letter-spacing:.12em;padding:5px 12px;border-radius:99px;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+#start h1{font-size:clamp(38px,11vw,54px);text-shadow:0 4px 0 #2a2420,0 10px 24px rgba(0,0,0,.5)}
+#start p{font-size:15px;line-height:1.55}
+#start button{border-radius:99px;padding:13px 26px;font-size:17px;border:2px solid rgba(251,243,228,.9);box-shadow:0 4px 0 rgba(0,0,0,.4),0 10px 20px rgba(0,0,0,.3)}
+#start button:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.4)}
+</style>
+<script>
+(function(){var s=document.getElementById('start');if(!s)return;
+var cast=document.createElement('div');cast.className='cast';
+cast.innerHTML='<img src="assets/char/beverly.webp" alt=""><img src="assets/char/josimi.webp" alt="">';
+var badge=document.createElement('div');badge.className='badge';badge.textContent='집 수리 추리 게임';
+s.insertBefore(badge,s.firstChild);s.insertBefore(cast,badge);})();
+</script>
 </body>
 </html>
